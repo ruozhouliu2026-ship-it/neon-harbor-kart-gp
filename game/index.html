@@ -55,7 +55,7 @@ function step(dt){
    const grip=keys.drift&&Math.abs(k.v)>90?1.55:1;
    k.a+=steer*2.5*grip*dt*Math.min(1,Math.abs(k.v)/90)*(k.v<0?-1:1);
    if(keys.drift&&Math.abs(k.v)>90)k.boost=Math.min(1,k.boost+dt*.8);
-   else if(k.boost>.35){k.v+=150*k.boost;k.boost=0;$('msg').textContent='Drift boost! ⚡'}
+   else if(k.boost>.35){k.v=Math.min(380,k.v+170*k.boost);k.boost=0;$('msg').textContent='Drift boost! ⚡'}
    else k.boost=Math.max(0,k.boost-dt*2);
   }
   if(k.spin>0){k.spin-=dt;k.a+=9*dt;k.v*=.96}
